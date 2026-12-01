@@ -32,7 +32,7 @@ public class TrajectoryConstants {
   public static final int movingtargetIts = 2;
   public static final TunableNumber headUpShootSpeed =
       new TunableNumber("Trajectory/headUpShot/shootSpeed", 5.75);
-  public static final Rotation2d headUpShotRobotAngle = new Rotation2d(-Math.PI / 2);
+  public static final Rotation2d headUpShotRobotAngle = new Rotation2d(Math.PI);
   public static final TunableNumber headUpHoodAngle =
       new TunableNumber(
           "Trajectory/headUpShot/shootAngle", Units.degreesToRadians(HoodConstants.minAngle.get()));

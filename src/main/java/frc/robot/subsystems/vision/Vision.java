@@ -133,8 +133,20 @@ public class Vision extends SubsystemBase implements Statusable {
                 || observation.pose().getX() < 0.0
                 || observation.pose().getX() > aprilTagLayout.getFieldLength()
                 || observation.pose().getY() < 0.0
-                || observation.pose().getY() > aprilTagLayout.getFieldWidth()
-                || observation.type() == PoseObservationType.MEGATAG_2; // Temporary until we figure out issue
+                || observation.pose().getY() > aprilTagLayout.getFieldWidth();
+                // || observation.type() == PoseObservationType.MEGATAG_2; // Temporary until we figure out
+
+        if (rejectPose) {
+            if (observation.tagCount() == 1 && observation.ambiguity() > maxAmbiguity) {
+                Logger.recordOutput("Subsystems/Vision/rejectionReason", "Ambiguity too high");
+            } else if (Math.abs(observation.pose().getZ()) > maxZError) {
+                Logger.recordOutput("Subsystems/Vision/rejectionReason", "Z error");
+            } else if (observation.pose().getX() < 0.0 || observation.pose().getX() > aprilTagLayout.getFieldLength() || observation.pose().getY() < 0.0 || observation.pose().getY() > aprilTagLayout.getFieldWidth()) {
+                Logger.recordOutput("Subsystems/Vision/rejectionReason", "Outside bounds");
+            } else {
+                Logger.recordOutput("Subsystems/Vision/rejectionReason", "I have no clue man");
+            }
+        }
 
         // Add pose to log
         robotPoses.add(observation.pose());
